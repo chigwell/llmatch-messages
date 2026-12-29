@@ -30,7 +30,8 @@ def llmatch(
         pattern: A regex string or compiled re.Pattern object to search for in the
                  LLM's response content. If None, the function returns the first
                  successful response without pattern matching.
-        max_retries: Maximum number of attempts to make.
+        max_retries: Maximum retries after the initial invocation. Set to 0
+            to make a single attempt.
         initial_delay: Seconds to wait before the first retry.
         backoff_factor: Multiplier for the delay between retries (exponential backoff).
         verbose: If True, prints detailed logs of the process.
@@ -43,7 +44,7 @@ def llmatch(
         - 'extracted_data' (Optional[List[str]]): List of strings matching the pattern (groups),
                                                  or None if no pattern was provided or matched.
         - 'final_content' (Optional[str]): The content of the last successful or final failed LLM response.
-        - 'retries_attempted' (int): Number of retries made (0 means success on first try).
+        - 'retries_attempted' (int): Number of retries made, excluding the initial attempt.
         - 'error_message' (Optional[str]): Description of the error if success is False.
         - 'raw_response' (Any): The raw response object from the last LLM call (could be None if instantiation failed).
     """
